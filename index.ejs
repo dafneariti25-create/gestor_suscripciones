@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Gestor de Suscripciones y Gastos Fijos</h1>
+            <p>UT de San Juan</p>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">Bienvenido</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Registra todos tus servicios mensuales o anuales (Netflix, Spotify, gimnasio,
+                                plan de celular, internet) para saber exactamente cuánto gastas y cuándo te van a cobrar.
+                            </p>
+                            <ul>
+                                <li>Agrega una suscripción con su monto, categoría, ciclo y fecha de cobro.</li>
+                                <li>Consulta la lista ordenada por el próximo cobro y tu gasto total mensual y anual.</li>
+                                <li>Cambia el precio o la fecha, y pausa o activa una suscripción.</li>
+                                <li>Elimina las suscripciones que canceles.</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn btn-primary" href="/listarSuscripciones">Ver suscripciones</a>
+                            <a class="btn btn-secondary" href="/insertarSuscripcion">Nueva suscripción</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

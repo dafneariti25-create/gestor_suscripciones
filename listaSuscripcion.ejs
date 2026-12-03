@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Gestor de Suscripciones y Gastos Fijos</h1>
+            <p>UT de San Juan</p>
+
+            <div class="row mt-5">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <a class="btn btn-primary mb-3" href="/insertarSuscripcion">Nueva suscripción</a>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <div class="card text-bg-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gasto mensual</h5>
+                                    <h3 class="mb-0">$<%= gastoMensual.toFixed(2) %></h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card text-bg-success">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gasto anual</h5>
+                                    <h3 class="mb-0">$<%= gastoAnual.toFixed(2) %></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="mb-0">Lista de suscripciones</h2>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Servicio</th>
+                                        <th>Categoría</th>
+                                        <th>Monto</th>
+                                        <th>Ciclo</th>
+                                        <th>Próximo cobro</th>
+                                        <th>Estado</th>
+                                        <th>Pausar/Activar</th>
+                                        <th>Editar</th>
+                                        <th>Eliminar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (suscripciones && suscripciones.length > 0) { %>
+                                        <% suscripciones.forEach((suscripcion) => { %>
+                                            <tr class="align-middle">
+                                                <td><%= suscripcion.idSuscripcion %></td>
+                                                <td><%= suscripcion.nombreSuscripcion %></td>
+                                                <td><%= suscripcion.categoriaSuscripcion %></td>
+                                                <td>$<%= suscripcion.montoSuscripcion %></td>
+                                                <td><%= suscripcion.cicloSuscripcion %></td>
+                                                <td><%= suscripcion.fechaCobro %></td>
+                                                <td>
+                                                    <% if (suscripcion.estadoSuscripcion === 'Activa') { %>
+                                                        <span class="badge bg-success">Activa</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-secondary">Pausada</span>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-info btn-sm" href="/cambiarEstado/<%= suscripcion.idSuscripcion %>">
+                                                        <%= suscripcion.estadoSuscripcion === 'Activa' ? 'Pausar' : 'Activar' %>
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-warning btn-sm" href="/buscarSuscripcion/<%= suscripcion.idSuscripcion %>">Editar</a>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-danger btn-sm" href="/eliminarSuscripcion/<%= suscripcion.idSuscripcion %>" onclick="return confirm('¿Estás seguro de eliminar esta suscripción?');">Eliminar</a>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="10" class="text-center">No hay suscripciones registradas.</td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

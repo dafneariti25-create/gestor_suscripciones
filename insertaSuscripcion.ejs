@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            <h1>Gestor de Suscripciones y Gastos Fijos</h1>
+            <p>UT de San Juan</p>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <form action="/guardarSuscripcion" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Insertar Suscripción</h2>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" class="form-control"
+                                    name="nombreSuscripcion" id="nombreSuscripcion"
+                                    placeholder="Nombre del servicio (Netflix, gimnasio...)" required />
+                                <br />
+                                <select class="form-select" name="categoriaSuscripcion" id="categoriaSuscripcion" required>
+                                    <option value="">Categoría</option>
+                                    <% ['Streaming', 'Música', 'Gimnasio', 'Telefonía', 'Internet', 'Software', 'Videojuegos', 'Educación', 'Otros'].forEach((categoria) => { %>
+                                        <option value="<%= categoria %>"><%= categoria %></option>
+                                    <% }); %>
+                                </select>
+                                <br />
+                                <input type="number" step="0.01" min="0" class="form-control"
+                                    name="montoSuscripcion" id="montoSuscripcion"
+                                    placeholder="Monto de la suscripción" required />
+                                <br />
+                                <select class="form-select" name="cicloSuscripcion" id="cicloSuscripcion" required>
+                                    <option value="Mensual">Mensual</option>
+                                    <option value="Anual">Anual</option>
+                                </select>
+                                <br />
+                                <label for="fechaCobro" class="form-label">Fecha del próximo cobro</label>
+                                <input type="date" class="form-control"
+                                    name="fechaCobro" id="fechaCobro" required />
+                                <br />
+                                <select class="form-select" name="estadoSuscripcion" id="estadoSuscripcion">
+                                    <option value="Activa">Activa</option>
+                                    <option value="Pausada">Pausada</option>
+                                </select>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listaSuscripciones">
+                                    Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar suscripción
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

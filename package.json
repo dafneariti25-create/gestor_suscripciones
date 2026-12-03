@@ -1,0 +1,16 @@
+{
+  "name": "gestor-suscripciones",
+  "version": "1.0.0",
+  "description": "Gestor de Suscripciones y Gastos Fijos - Express, EJS, Bootstrap, Sequelize y MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5",
+    "sequelize": "^6.37.5"
+  }
+}
